@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "Setting": {
+      "title": "Setting",
+      "description": "Global settings for the ordering platform",
+      "type": "object",
+      "properties": {
+        "deadline": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The deadline for placing orders"
+        },
+        "activePlanId": {
+          "type": "string",
+          "description": "The ID of the currently active plan"
+        },
+        "storeName": {
+          "type": "string",
+          "description": "The name of the store or event"
+        }
+      }
+    },
+    "Plan": {
+      "title": "Plan",
+      "description": "A meal plan or menu",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the plan"
+        },
+        "dishes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "price": {
+                "type": "number"
+              }
+            },
+            "required": ["name", "price"]
+          },
+          "description": "The dishes available in this plan"
+        }
+      },
+      "required": ["name", "dishes"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A user's order",
+      "type": "object",
+      "properties": {
+        "userName": {
+          "type": "string",
+          "description": "The name or nickname of the user"
+        },
+        "planId": {
+          "type": "string",
+          "description": "The ID of the plan ordered from"
+        },
+        "planName": {
+          "type": "string",
+          "description": "The name of the plan ordered from"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "dishName": {
+                "type": "string"
+              },
+              "price": {
+                "type": "number"
+              },
+              "quantity": {
+                "type": "number"
+              }
+            },
+            "required": ["dishName", "price", "quantity"]
+          },
+          "description": "The items ordered"
+        },
+        "totalPrice": {
+          "type": "number",
+          "description": "The total price of the order"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the order was placed"
+        }
+      },
+      "required": ["userName", "planId", "planName", "items", "totalPrice", "createdAt"]
+    }
+  },
+  "firestore": {
+    "settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/Setting"
+      },
+      "description": "Global settings documents"
+    },
+    "plans/{planId}": {
+      "schema": {
+        "$ref": "#/entities/Plan"
+      },
+      "description": "Available meal plans"
+    },
+    "orders/{orderId}": {
+      "schema": {
+        "$ref": "#/entities/Order"
+      },
+      "description": "User orders"
+    }
+  }
+}

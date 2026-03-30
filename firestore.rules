@@ -1,0 +1,47 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper Functions
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+    
+    function isValidNumber(val, minVal) {
+      return val is number && val >= minVal;
+    }
+
+    // Since this is an internal tool without Firebase Auth, we allow public access
+    // but we can add some basic data validation.
+    // WARNING: In a real production app with sensitive data, this should use Firebase Auth.
+    // For this specific use case (ordering lunch with colleagues using typed names), 
+    // we allow public read/write.
+
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if true; // Admin panel will use a frontend password check
+    }
+
+    match /stores/{storeId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /dishes/{dishId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /plans/{planId} {
+      allow read: if true;
+      allow write: if true; // Admin panel will use a frontend password check
+    }
+
+    match /orders/{orderId} {
+      allow read: if true;
+      allow create: if true;
+      allow update: if true; // Frontend will enforce "only edit own name" logic
+      allow delete: if true; // Frontend will enforce "only delete own name" logic
+    }
+  }
+}
